@@ -11,6 +11,7 @@ explicado: **PERMITIR**, **CONFIRMAR** o **BLOQUEAR**. No ejecuta nada.
 Fátima Vélez
 Karlos Acosta
 Alejandro Ortega
+José Luis Flores
 
 ## Instalación
 
@@ -125,4 +126,4 @@ Las reglas se aplican sobre el AST/estructura, nunca buscando texto en la cadena
 | `tests/pruebas_propias.txt` | 25 acciones propias: legítimas, errores léxicos, sintácticos, de rango, peligrosas, inyecciones y falsos positivos evitados. |
 | `tests/modo_congelado.txt` | Comportamiento en modo congelado. |
 | `resultados/` | Salida del Guardián para cada archivo de prueba. |
-| `test_guardian.py` | 26 pruebas automáticas (`python -m unittest -v`). |
+| `test_guardian.py` | 33 pruebas automáticas (`python -m unittest -v`). |
