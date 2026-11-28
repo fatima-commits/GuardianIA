@@ -46,12 +46,13 @@ reserved = {
     "abrir_enlace": "HERRAMIENTA",
 }
 
-tokens = ("ORIGEN", "HERRAMIENTA", "LPAREN", "RPAREN", "COMMA", "CADENA", "ID")
+tokens = ("ORIGEN", "HERRAMIENTA", "LPAREN", "RPAREN", "COMMA", "CADENA", "ID","EQUALS")
 
 t_ignore = " \t\r\n"
 t_LPAREN = r"\("
 t_RPAREN = r"\)"
 t_COMMA = r","
+t_EQUALS = r"="  # CAMBIO: token para '=' en argumentos con nombre
 
 
 def t_ORIGEN(t):
@@ -117,6 +118,8 @@ def p_error(tok):
                               + tokens_esperados(_parser, NOMBRES), LENGUAJE)
     if tok.type == "COMMA":
         raise ErrorSintactico("la herramienta recibe un solo argumento", LENGUAJE)
+    if tok.type == "EQUALS":  # CAMBIO: manejo explícito de '=' como argumento con nombre
+        raise ErrorSintactico("no se permiten argumentos con nombre", LENGUAJE)
     if tok.type == "HERRAMIENTA" and _anterior_es_paren(tok):
         raise ErrorSintactico("llamadas anidadas no permitidas", LENGUAJE)
     if tok.type == "ID":

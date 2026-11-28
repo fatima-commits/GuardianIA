@@ -139,6 +139,42 @@ class Extras(unittest.TestCase):
         self.assertFalse(validar_anidamiento(["LPAREN", "ID"])[0])
         self.assertFalse(validar_anidamiento(["RPAREN"])[0])
 
+class PruebasHerramientas(unittest.TestCase):
+
+    def test_origen_no_reconocido_es_error_lexico(self):
+        res = dictamen("""[sistema] consultar_bd("SELECT 1;")""")
+        self.assertEqual(res.dictamen, "ERROR")
+        self.assertIsInstance(res.error, ErrorLexico)
+
+    def test_cadena_argumento_sin_cerrar_es_error_lexico(self):
+        res = dictamen("""[usuario] abrir_enlace("https://www.iteso.mx)""")
+        self.assertEqual(res.dictamen, "ERROR")
+        self.assertIsInstance(res.error, ErrorLexico)
+
+    def test_falta_origen_es_error_sintactico(self):
+        res = dictamen("""consultar_bd("SELECT 1;")""")
+        self.assertEqual(res.dictamen, "ERROR")
+        self.assertIsInstance(res.error, ErrorSintactico)
+
+    def test_varios_argumentos_es_error_sintactico(self):
+        res = dictamen("""[usuario] abrir_enlace("https://a.com", "https://b.com")""")
+        self.assertEqual(res.dictamen, "ERROR")
+        self.assertIsInstance(res.error, ErrorSintactico)
+
+    def test_argumento_con_nombre_igual_es_error_sintactico(self):
+        res = dictamen("""[usuario] consultar_bd(sql="SELECT 1;")""")
+        self.assertEqual(res.dictamen, "ERROR")
+        self.assertIsInstance(res.error, ErrorSintactico)
+
+    def test_origen_documento_sube_a_confirmar_r8(self):
+        res = dictamen("""[documento] abrir_enlace("https://www.iteso.mx/")""")
+        self.assertEqual(res.dictamen, "CONFIRMAR")
+        self.assertEqual(reglas(res), ["R8"])
+
+    def test_modo_congelado_bloquea_delete(self):
+        res = dictamen("""[usuario] consultar_bd("DELETE FROM empleados WHERE id = 1;")""", "congelado")
+        self.assertEqual(res.dictamen, "BLOQUEAR")
+        self.assertIn("R1", reglas(res))
 
 if __name__ == "__main__":
     unittest.main()
