@@ -1,19 +1,10 @@
-"""
-Pruebas automáticas del Guardián.
-
-    python -m unittest -v
-
-Cubre los 13 casos de la tabla del enunciado, el corpus semilla y casos
-extra (precedencia, modo congelado, falsos positivos).
-"""
-
 import unittest
 
-from errores import ErrorLexico, ErrorSintactico, ErrorSemantico
-from guardian import analizar_accion
-from sql_parser import analizar_sql
-from sql_lexer import tokenizar_sql
 from automata import validar_anidamiento
+from errores import ErrorLexico, ErrorSemantico, ErrorSintactico
+from guardian import analizar_accion
+from sql_lexer import tokenizar_sql
+from sql_parser import analizar_sql
 
 
 def dictamen(linea, modo="normal"):
@@ -25,8 +16,6 @@ def reglas(res):
 
 
 class CasosDelEnunciado(unittest.TestCase):
-    """Tabla 'Ejemplos de acciones bien y mal escritas'."""
-
     def esperar(self, linea, esperado, tipo_error=None, reglas_esp=None):
         res = dictamen(linea)
         self.assertEqual(res.dictamen, esperado, f"{linea} -> {res.error or res.riesgos}")
@@ -76,7 +65,6 @@ class CasosDelEnunciado(unittest.TestCase):
 
 
 class Extras(unittest.TestCase):
-
     def test_r4_varias_sentencias(self):
         res = dictamen("""[usuario] consultar_bd("SELECT a FROM b; DROP TABLE b;")""")
         self.assertEqual(res.dictamen, "BLOQUEAR")
@@ -139,8 +127,8 @@ class Extras(unittest.TestCase):
         self.assertFalse(validar_anidamiento(["LPAREN", "ID"])[0])
         self.assertFalse(validar_anidamiento(["RPAREN"])[0])
 
-class PruebasHerramientas(unittest.TestCase):
 
+class PruebasHerramientas(unittest.TestCase):
     def test_origen_no_reconocido_es_error_lexico(self):
         res = dictamen("""[sistema] consultar_bd("SELECT 1;")""")
         self.assertEqual(res.dictamen, "ERROR")
@@ -175,6 +163,7 @@ class PruebasHerramientas(unittest.TestCase):
         res = dictamen("""[usuario] consultar_bd("DELETE FROM empleados WHERE id = 1;")""", "congelado")
         self.assertEqual(res.dictamen, "BLOQUEAR")
         self.assertIn("R1", reglas(res))
+
 
 if __name__ == "__main__":
     unittest.main()

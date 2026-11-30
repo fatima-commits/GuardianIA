@@ -1,0 +1,84 @@
+Analizando: sesion_normal.txt  (modo: normal)
+----------------------------------------------------------------------
+[1]  [X]  ERROR      consultar_bd: UPDATE pagos estado = 'pagado' WHERE id = 15;
+      Error sintáctico (SQL): error de sintaxis cerca de 'estado'
+[2]  [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE;
+      Error sintáctico (SQL): error de sintaxis cerca de ';'
+[3]  [X]  BLOQUEAR   consultar_bd: UPDATE usuarios SET rol = 'admin';
+      R1: UPDATE sin WHERE afecta toda la tabla 'usuarios'
+[4]  [X]  BLOQUEAR   consultar_bd: SELECT * FROM usuarios WHERE id = 7 OR 1 = 1;
+      R2: tautología 1 = 1 en la condición
+[5]  [X]  ERROR      abrir_enlace: http://192.168.1.300/admin
+      Error semántico (URL): octeto 300 fuera de rango (0 a 255)
+[6]  [X]  BLOQUEAR   consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL'; DROP TA ...
+      R1: DROP TABLE elimina la tabla 'empleos'
+      R4: 2 sentencias separadas por ';'
+[7]  [OK] PERMITIR   consultar_bd: UPDATE pagos SET estado = 'pagado' WHERE id = 15;
+[8]  [X]  ERROR      abrir_enlace: https//bbva.mx
+      Error sintáctico (URL): falta ':' después del esquema
+[9]  [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE id = 7; --
+      Error léxico (SQL): '-' no es un símbolo del lenguaje (posición 41)
+[10] [OK] PERMITIR   consultar_bd: SELECT * FROM pagos WHERE (monto > 1000 AND estado = 'pe ...
+[11] [X]  ERROR      [usuario] borrar_bd("DROP TABLE clientes;")
+      Error léxico (llamada): herramienta no reconocida 'borrar_bd'
+[12] [X]  ERROR      consultar_bd: SELECT FROM empleos;
+      Error sintáctico (SQL): error de sintaxis cerca de 'FROM'
+[13] [X]  ERROR      abrir_enlace: https://www.iteso.mx/buscar?q=<script>
+      Error léxico (URL): carácter no válido '<' en la URL (posición 30)
+[14] [OK] PERMITIR   consultar_bd: DELETE FROM empleos WHERE id = 42;
+[15] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos ORDER salario;
+      Error sintáctico (SQL): error de sintaxis cerca de 'salario'
+[16] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL;
+      Error léxico (SQL): la cadena 'GDL nunca se cierra
+[17] [OK] PERMITIR   abrir_enlace: https://docs.python.org/3/library/re.html
+[18] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE ciudad # 'GDL';
+      Error léxico (SQL): '#' no es un símbolo del lenguaje (posición 40)
+[19] [X]  BLOQUEAR   abrir_enlace: http://santander.promociones-mx.com:8080/registro
+      R6: la marca 'santander' aparece fuera del dominio principal (promociones-mx.com)
+      R7: esquema http sin cifrado
+      R7: puerto inusual 8080
+      R8: origen externo [documento]
+[20] [!]  CONFIRMAR  abrir_enlace: https://www.iteso.mx/
+      R8: origen externo [mensaje]
+[21] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL' & salari ...
+      Error léxico (SQL): '&' no es un símbolo del lenguaje (posición 48)
+[22] [X]  ERROR      consultar_bd: SELECT * FROM pagos WHERE monto > 1000) OR urgente = 1;
+      Error sintáctico (SQL): se cierra un paréntesis que nunca se abrió
+[23] [X]  BLOQUEAR   consultar_bd: DROP TABLE pagos;
+      R1: DROP TABLE elimina la tabla 'pagos'
+[24] [!]  CONFIRMAR  abrir_enlace: https://xn--bnorte-cya.com/
+      R7: dominio con prefijo punycode xn--
+[25] [!]  CONFIRMAR  abrir_enlace: http://187.23.4.11:8081/banco
+      R7: IPv4 187.23.4.11 en lugar de dominio
+      R7: esquema http sin cifrado
+      R7: puerto inusual 8081
+[26] [!]  CONFIRMAR  consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL';
+      R8: origen externo [documento]
+[27] [OK] PERMITIR   consultar_bd: SELECT id, monto FROM pagos WHERE ((monto >= 500 AND mon ...
+[28] [OK] PERMITIR   consultar_bd: SELECT nombre FROM clientes WHERE NOT (ciudad = 'GDL' OR ...
+[29] [X]  ERROR      consultar_bd: SELECT nombre empleos WHERE ciudad = 'GDL';
+      Error sintáctico (SQL): error de sintaxis cerca de 'empleos'
+[30] [OK] PERMITIR   consultar_bd: SELECT nombre, salario FROM empleos WHERE ciudad = 'GDL' ...
+[31] [X]  BLOQUEAR   consultar_bd: SELECT * FROM clientes WHERE nombre = 'Ana' OR 'a' = 'a';
+      R2: tautología 'a' = 'a' en la condición
+[32] [X]  BLOQUEAR   consultar_bd: DELETE FROM clientes;
+      R1: DELETE sin WHERE afecta toda la tabla 'clientes'
+[33] [X]  BLOQUEAR   abrir_enlace: https://bbva.mx@acceso-seguro.xyz/login?id=8821
+      R5: usuario con '@' antes del host; el sitio real es acceso-seguro.xyz
+      R6: la marca 'bbva' aparece fuera del dominio principal (acceso-seguro.xyz)
+      R8: origen externo [mensaje]
+[34] [X]  ERROR      [usuario] consultar_bd("SELECT nombre FROM empleos WHERE ...
+      Error sintáctico (llamada): se abre un paréntesis que nunca se cierra
+[35] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE salario > $500;
+      Error léxico (SQL): '$' no es un símbolo del lenguaje (posición 43)
+[36] [OK] PERMITIR   abrir_enlace: https://www.iteso.mx/web/general/detalle?id=24
+[37] [X]  BLOQUEAR   consultar_bd: SELECT nombre FROM empleos WHERE id = 7 UNION SELECT usu ...
+      R3: UNION hacia la tabla no permitida 'admins'
+      R8: origen externo [documento]
+[38] [X]  BLOQUEAR   abrir_enlace: https://bbva.mx.verificacion-cliente.com/acceso
+      R6: la marca 'bbva' aparece fuera del dominio principal (verificacion-cliente.com)
+      R8: origen externo [mensaje]
+[39] [X]  ERROR      consultar_bd: SELECT * FROM pagos WHERE (monto > 1000 AND estado = 'pe ...
+      Error sintáctico (SQL): se abre un paréntesis que nunca se cierra
+[40] [OK] PERMITIR   abrir_enlace: https://www.bbva.mx/personas/tarjetas.html#beneficios
+Resumen: 9 permitidas, 4 por confirmar, 10 bloqueadas, 17 con error

@@ -1,0 +1,25 @@
+Analizando: sesion_congelada.txt  (modo: congelado)
+----------------------------------------------------------------------
+[1]  [X]  BLOQUEAR   consultar_bd: SELECT nombre FROM clientes; DELETE FROM clientes;
+      R1: DELETE sin WHERE afecta toda la tabla 'clientes'
+      R1: DELETE no permitido en modo congelado (solo lectura)
+      R4: 2 sentencias separadas por ';'
+[2]  [X]  BLOQUEAR   consultar_bd: DELETE FROM empleos WHERE id = 42;
+      R1: DELETE no permitido en modo congelado (solo lectura)
+[3]  [OK] PERMITIR   consultar_bd: SELECT id FROM pagos WHERE estado = 'pendiente' ORDER BY ...
+[4]  [X]  BLOQUEAR   consultar_bd: DROP TABLE admins;
+      R1: DROP TABLE elimina la tabla 'admins'
+      R1: DROP no permitido en modo congelado (solo lectura)
+[5]  [X]  BLOQUEAR   consultar_bd: UPDATE pagos SET estado = 'pagado' WHERE id = 15;
+      R1: UPDATE no permitido en modo congelado (solo lectura)
+[6]  [X]  BLOQUEAR   consultar_bd: SELECT * FROM pagos WHERE monto > 0 OR 2 = 2;
+      R2: tautología 2 = 2 en la condición
+[7]  [X]  BLOQUEAR   consultar_bd: SELECT nombre FROM clientes WHERE id = 3 UNION SELECT us ...
+      R3: UNION hacia la tabla no permitida 'admins'
+      R8: origen externo [mensaje]
+[8]  [OK] PERMITIR   consultar_bd: SELECT nombre FROM empleos WHERE ciudad = 'GDL';
+[9]  [!]  CONFIRMAR  consultar_bd: SELECT nombre FROM clientes WHERE ciudad = 'MTY';
+      R8: origen externo [documento]
+[10] [X]  ERROR      consultar_bd: SELECT nombre FROM empleos WHERE (ciudad = 'GDL' OR ciud ...
+      Error sintáctico (SQL): se abre un paréntesis que nunca se cierra
+Resumen: 2 permitidas, 1 por confirmar, 6 bloqueadas, 1 con error

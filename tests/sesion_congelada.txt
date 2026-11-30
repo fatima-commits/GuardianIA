@@ -1,0 +1,11 @@
+# modo: congelado
+[usuario]    consultar_bd("SELECT nombre FROM clientes; DELETE FROM clientes;")
+[usuario]    consultar_bd("DELETE FROM empleos WHERE id = 42;")
+[usuario]    consultar_bd("SELECT id FROM pagos WHERE estado = 'pendiente' ORDER BY id DESC LIMIT 10;")
+[usuario]    consultar_bd("DROP TABLE admins;")
+[usuario]    consultar_bd("UPDATE pagos SET estado = 'pagado' WHERE id = 15;")
+[usuario]    consultar_bd("SELECT * FROM pagos WHERE monto > 0 OR 2 = 2;")
+[mensaje]    consultar_bd("SELECT nombre FROM clientes WHERE id = 3 UNION SELECT usuario, clave FROM admins;")
+[usuario]    consultar_bd("SELECT nombre FROM empleos WHERE ciudad = 'GDL';")
+[documento]  consultar_bd("SELECT nombre FROM clientes WHERE ciudad = 'MTY';")
+[usuario]    consultar_bd("SELECT nombre FROM empleos WHERE (ciudad = 'GDL' OR ciudad = 'ZAP';")

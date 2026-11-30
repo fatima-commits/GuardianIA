@@ -1,24 +1,5 @@
-"""
-Guardián de Seguridad para un Agente de IA.
-
-Uso:
-    python main.py tests/corpus_semilla.txt
-    python main.py tests/*.txt
-    python main.py archivo.txt --salida resultados/archivo.txt
-
-Formato del archivo de entrada:
-    # modo: normal            <- encabezado (normal | congelado)
-    [usuario]  consultar_bd("SELECT ...;")
-    [mensaje]  abrir_enlace("https://...")
-
-Los espacios y tabuladores entre elementos se ignoran. Las líneas vacías se
-saltan. Después del encabezado, las líneas que empiezan con '#' se tratan
-como comentarios (útil para anotar el resultado esperado de cada prueba).
-"""
-
 import argparse
 import re
-import sys
 
 import reporte
 from guardian import analizar_accion
@@ -28,25 +9,25 @@ ENCABEZADO = re.compile(r"^#\s*modo\s*:\s*(\S+)\s*$", re.IGNORECASE)
 
 
 def leer_modo(lineas):
-    """
-    Busca el encabezado en la primera línea no vacía.
-    Regresa (modo, indice_siguiente_linea, avisos).
-
-    Si el encabezado falta o tiene un modo inválido se usa 'congelado':
-    ante la duda, el Guardián elige la opción más restrictiva.
-    """
+    """Lee '# modo: normal o congelado' en la primera línea no vacía."""
     for i, linea in enumerate(lineas):
-        if not linea.strip():
+        texto = linea.strip()
+        if not texto:
             continue
-        m = ENCABEZADO.match(linea.strip())
+        m = ENCABEZADO.match(texto)
         if not m:
-            return "congelado", i, ["falta el encabezado '# modo: ...'; "
-                                    "se usa 'congelado' por seguridad"]
+            return (
+                "congelado",
+                i,
+                ["falta el encabezado '# modo: ...'; se usa 'congelado' por seguridad"],
+            )
         modo = m.group(1).lower()
         if modo not in MODOS:
-            return "congelado", i + 1, [f"modo '{m.group(1)}' no reconocido "
-                                        "(normal | congelado); se usa "
-                                        "'congelado' por seguridad"]
+            return (
+                "congelado",
+                i + 1,
+                [f"modo '{m.group(1)}' no reconocido; se usa 'congelado' por seguridad"],
+            )
         return modo, i + 1, []
     return "normal", len(lineas), ["el archivo está vacío"]
 
@@ -59,25 +40,18 @@ def procesar_archivo(ruta):
 
     resultados = []
     for linea in lineas[inicio:]:
-        linea = linea.strip()
-        if not linea or linea.startswith("#"):
+        texto = linea.strip()
+        if not texto or texto.startswith("#"):
             continue
-        resultados.append(analizar_accion(linea, modo))
+        resultados.append(analizar_accion(texto, modo))
 
     return reporte.generar(ruta, modo, resultados, avisos)
 
 
 def main():
-    # Para que ✓ y ✗ se vean bien también en la consola de Windows
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except AttributeError:
-        pass
-
     ap = argparse.ArgumentParser(description="Guardián de Seguridad para un Agente de IA")
     ap.add_argument("archivos", nargs="+", help="archivo(s) de acciones")
-    ap.add_argument("--salida", help="guardar también el reporte en este archivo "
-                                     "(solo con un archivo de entrada)")
+    ap.add_argument("--salida", help="guardar el reporte en un archivo (un solo archivo de entrada)")
     args = ap.parse_args()
 
     for i, ruta in enumerate(args.archivos):
